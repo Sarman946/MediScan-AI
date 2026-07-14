@@ -1,0 +1,199 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Medical AI Design System - Professional Healthcare Technology Theme */
+
+@layer base {
+  :root {
+    /* Core Medical Color Palette */
+    --background: 220 30% 98%;
+    --foreground: 215 25% 15%;
+
+    /* Medical Blue Primary - Trust & Professionalism */
+    --primary: 208 70% 25%;
+    --primary-foreground: 0 0% 100%;
+    --primary-light: 208 60% 45%;
+    --primary-glow: 208 80% 55%;
+
+    /* Clinical White & Grays */
+    --card: 0 0% 100%;
+    --card-foreground: 215 25% 15%;
+    --clinical-gray: 220 15% 96%;
+    --clinical-gray-foreground: 215 20% 25%;
+
+    /* Medical Tech Accents */
+    --medical-green: 155 70% 45%;
+    --medical-green-light: 155 60% 65%;
+    --tech-blue: 195 85% 55%;
+    --tech-blue-light: 195 75% 75%;
+
+    /* Semantic Colors */
+    --secondary: 220 15% 96%;
+    --secondary-foreground: 215 25% 15%;
+    --muted: 220 15% 94%;
+    --muted-foreground: 215 20% 45%;
+    --accent: 155 70% 45%;
+    --accent-foreground: 0 0% 100%;
+
+    /* Interactive Elements */
+    --destructive: 0 70% 55%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 220 20% 90%;
+    --input: 220 20% 95%;
+    --ring: 208 70% 25%;
+
+    /* Medical Gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(208 70% 25%), hsl(208 80% 35%));
+    --gradient-medical: linear-gradient(135deg, hsl(208 70% 25%), hsl(155 70% 45%));
+    --gradient-tech: linear-gradient(135deg, hsl(195 85% 55%), hsl(208 70% 25%));
+    --gradient-hero: linear-gradient(135deg, hsl(220 30% 98%), hsl(220 25% 95%));
+    --gradient-card: linear-gradient(145deg, hsl(0 0% 100%), hsl(220 15% 98%));
+
+    /* Professional Shadows */
+    --shadow-medical: 0 10px 30px -5px hsl(208 70% 25% / 0.15);
+    --shadow-card: 0 4px 20px -2px hsl(208 30% 40% / 0.1);
+    --shadow-glow: 0 0 40px hsl(208 80% 55% / 0.3);
+    --shadow-tech: 0 8px 25px -5px hsl(155 70% 45% / 0.2);
+
+    /* Animation Variables */
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-medical: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+
+    --radius: 0.75rem;
+
+    --radius: 0.5rem;
+
+    --sidebar-background: 0 0% 98%;
+
+    --sidebar-foreground: 240 5.3% 26.1%;
+
+    --sidebar-primary: 240 5.9% 10%;
+
+    --sidebar-primary-foreground: 0 0% 98%;
+
+    --sidebar-accent: 240 4.8% 95.9%;
+
+    --sidebar-accent-foreground: 240 5.9% 10%;
+
+    --sidebar-border: 220 13% 91%;
+
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    /* Dark mode medical theme */
+    --background: 215 25% 8%;
+    --foreground: 220 15% 95%;
+    --card: 215 25% 10%;
+    --card-foreground: 220 15% 95%;
+    --primary: 208 80% 55%;
+    --primary-foreground: 215 25% 8%;
+    --secondary: 215 20% 15%;
+    --secondary-foreground: 220 15% 90%;
+    --muted: 215 20% 12%;
+    --muted-foreground: 220 10% 60%;
+    --accent: 155 70% 55%;
+    --accent-foreground: 215 25% 8%;
+    --border: 215 20% 20%;
+    --input: 215 20% 15%;
+    --ring: 208 80% 55%;
+  }
+}
+
+@layer components {
+  /* Medical Button Variants */
+  .btn-medical-primary {
+    @apply bg-gradient-to-r from-primary to-primary-glow text-primary-foreground 
+           shadow-[var(--shadow-medical)] hover:shadow-[var(--shadow-glow)]
+           transition-[var(--transition-medical)] hover:scale-105;
+  }
+  
+  .btn-medical-secondary {
+    @apply bg-gradient-to-r from-accent to-medical-green-light text-accent-foreground
+           shadow-[var(--shadow-tech)] hover:shadow-[var(--shadow-medical)]
+           transition-[var(--transition-medical)] hover:scale-105;
+  }
+
+  /* Medical Card Styles */
+  .card-medical {
+    @apply bg-gradient-to-br from-card to-clinical-gray
+           shadow-[var(--shadow-card)] border border-border/50
+           backdrop-blur-sm transition-[var(--transition-medical)]
+           hover:shadow-[var(--shadow-medical)] hover:-translate-y-1;
+  }
+
+  .card-tech {
+    @apply bg-gradient-to-br from-card via-card to-tech-blue-light/5
+           shadow-[var(--shadow-tech)] border border-tech-blue/20
+           transition-[var(--transition-medical)] hover:scale-105;
+  }
+
+  /* Medical Input Styles */
+  .input-medical {
+    @apply bg-input border-border/60 focus:border-primary focus:ring-primary/20
+           transition-[var(--transition-smooth)] placeholder:text-muted-foreground;
+  }
+
+  /* Medical Icons & Animations */
+  .icon-pulse {
+    animation: medical-pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+
+  .data-flow {
+    animation: data-flow 3s ease-in-out infinite;
+  }
+
+  .medical-glow {
+    @apply shadow-[var(--shadow-glow)] animate-pulse;
+  }
+}
+
+@layer utilities {
+  /* Custom animations */
+  @keyframes medical-pulse {
+    0%, 100% {
+      opacity: 1;
+      transform: scale(1);
+    }
+    50% {
+      opacity: 0.8;
+      transform: scale(1.05);
+    }
+  }
+
+  @keyframes data-flow {
+    0% {
+      transform: translateX(-100%) scaleX(0);
+    }
+    50% {
+      transform: translateX(0%) scaleX(1);
+    }
+    100% {
+      transform: translateX(100%) scaleX(0);
+    }
+  }
+
+  /* Medical gradient backgrounds */
+  .bg-gradient-medical {
+    background: var(--gradient-medical);
+  }
+  
+  .bg-gradient-tech {
+    background: var(--gradient-tech);
+  }
+  
+  .bg-gradient-hero {
+    background: var(--gradient-hero);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+}
